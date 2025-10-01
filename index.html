@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios JavaScript</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Ejercicios JS </h1>
+
+    <!-- Ejercicio 1: Expresiones Regulares -->
+    <div class="ejercicio">
+        <h2>Ejercicio 1: Validaciones con expresiones regulares</h2>
+
+        <label>Teléfono (ejemplo: 3001234567):</label>
+        <input type="text" id="telefono" placeholder="Escribe un teléfono">
+        <div class="mensaje" id="msgTelefono"></div>
+
+        <label>URL (ejemplo: https://www.google.com):</label>
+        <input type="text" id="url" placeholder="Escribe una URL">
+        <div class="mensaje" id="msgUrl"></div>
+
+        <label>Contraseña (mínimo 8 caracteres, 1 mayúscula, 1 número):</label>
+        <input type="text" id="contrasena" placeholder="Escribe una contraseña">
+        <div class="mensaje" id="msgContrasena"></div>
+    </div>
+
+    <!-- Ejercicio 2: Contador de días -->
+    <div class="ejercicio">
+        <h2>Ejercicio 2: Contador de dias para la mejor fecha del año: Navidad</h2>
+        <p style="text-align: center;">Faltan para Navidad:</p>
+        <div class="contador" id="contador">0</div>
+        <p style="text-align: center;">días</p>
+    </div>
+
+    <!-- Ejercicio 3: Drag and Drop -->
+    <div class="ejercicio">
+        <h2>Ejercicio 3: Tablero Kanban (Arrastrame las tareitas)</h2>
+        <div class="tablero">
+            <div class="columna" id="porHacer">
+                <h3>Por Hacer</h3>
+                <div class="tarea" draggable="true">Estudiar expresiones regulares</div>
+                <div class="tarea" draggable="true">Practicar con fechas</div>
+                <div class="tarea" draggable="true">Hacer ejercicios</div>
+            </div>
+
+            <div class="columna" id="enProceso">
+                <h3>En Proceso</h3>
+                <div class="tarea" draggable="true">Leer documentación</div>
+            </div>
+
+            <div class="columna" id="terminado">
+                <h3>Terminado</h3>
+                <div class="tarea" draggable="true">Ver ejemplos</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
