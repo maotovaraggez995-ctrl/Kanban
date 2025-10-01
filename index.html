@@ -28,26 +28,32 @@
     </div>
 
     <!-- Ejercicio 2: Contador de días -->
-    <div class="ejercicio">
-        <h2>Ejercicio 2: Contador de dias para la mejor fecha del año: Navidad</h2>
-        <p style="text-align: center;">Faltan para Navidad:</p>
-        <div class="contador" id="contador">0</div>
-        <p style="text-align: center;">días</p>
-    </div>
+<div class="ejercicio">
+    <h2>Ejercicio 2: Calculadora de dias para fechas mamalonas</h2>
+    
+    <label>Fecha Inicial:</label>
+    <input type="date" id="fechaInicial">
+    
+    <label>Fecha Final:</label>
+    <input type="date" id="fechaFinal">
+    
+    <div class="contador" id="contador">-</div>
+    <p style="text-align: center;">días faltantes</p>
+</div>
 
     <!-- Ejercicio 3: Drag and Drop -->
     <div class="ejercicio">
         <h2>Ejercicio 3: Tablero Kanban (Arrastrame las tareitas)</h2>
         <div class="tablero">
             <div class="columna" id="porHacer">
-                <h3>Por Hacer</h3>
+                <h3>Por hacer</h3>
                 <div class="tarea" draggable="true">Estudiar expresiones regulares</div>
                 <div class="tarea" draggable="true">Practicar con fechas</div>
                 <div class="tarea" draggable="true">Hacer ejercicios</div>
             </div>
 
             <div class="columna" id="enProceso">
-                <h3>En Proceso</h3>
+                <h3>En proceso</h3>
                 <div class="tarea" draggable="true">Leer documentación</div>
             </div>
 

@@ -1,9 +1,9 @@
-// Validar teléfono
+// validar teléfono /ejercicio 1
 document.getElementById('telefono').addEventListener('input', function() {
     var telefono = this.value;
     var mensaje = document.getElementById('msgTelefono');
     
-    // Expresión regular: 10 dígitos
+    // expresion regular: 10 dígitos
     var regex = /^\d{10}$/;
     
     if (telefono == '') {
@@ -19,12 +19,12 @@ document.getElementById('telefono').addEventListener('input', function() {
     }
 });
 
-// Validar URL
+// validar URL
 document.getElementById('url').addEventListener('input', function() {
     var url = this.value;
     var mensaje = document.getElementById('msgUrl');
     
-    // Expresión regular: debe empezar con http:// o https://
+    // expresion regular: requerimientos
     var regex = /^https?:\/\/.+/;
     
     if (url == '') {
@@ -40,16 +40,16 @@ document.getElementById('url').addEventListener('input', function() {
     }
 });
 
-// Validar contraseña
+// validar contraseña
 document.getElementById('contrasena').addEventListener('input', function() {
     var contrasena = this.value;
     var mensaje = document.getElementById('msgContrasena');
     
-    // Verificar longitud
+    // verificar longitud
     var tieneLongitud = contrasena.length >= 8;
-    // Verificar mayúscula
+    // verificar mayúscula
     var tieneMayuscula = /[A-Z]/.test(contrasena);
-    // Verificar número
+    // verificar número
     var tieneNumero = /[0-9]/.test(contrasena);
     
     if (contrasena == '') {
@@ -65,32 +65,41 @@ document.getElementById('contrasena').addEventListener('input', function() {
     }
 });
 
-// EJERCICIO 2: CONTADOR DE DÍAS PARA NAVIDAD
+// ej 2 contador de dias para navidad
 
-function contarDias() {
-    // Obtener fecha actual
-    var hoy = new Date();
+// Obtener los inputs de fecha
+var fechaInicial = document.getElementById('fechaInicial');
+var fechaFinal = document.getElementById('fechaFinal');
+
+// Función para calcular días
+function calcularDiferencia() {
+    var fecha1 = fechaInicial.value;
+    var fecha2 = fechaFinal.value;
     
-    // Crear fecha de navidad
-    var navidad = new Date(hoy.getFullYear(), 11, 25);
-    
-    // Si ya pasó navidad, calcular para el próximo año
-    if (hoy > navidad) {
-        navidad.setFullYear(navidad.getFullYear() + 1);
+    // Verificar que ambas fechas estén seleccionadas
+    if (fecha1 && fecha2) {
+        // Crear objetos Date
+        var inicio = new Date(fecha1);
+        var fin = new Date(fecha2);
+        
+        // Calcular diferencia en milisegundos
+        var diferencia = fin - inicio;
+        
+        // Convertir a días
+        var dias = Math.round(diferencia / (1000 * 60 * 60 * 24));
+        
+        // Mostrar resultado
+        document.getElementById('contador').textContent = dias;
+    } else {
+        document.getElementById('contador').textContent = '-';
     }
-    
-    // Calcular diferencia en días
-    var diferencia = navidad - hoy;
-    var dias = Math.ceil(diferencia / (1000 * 60 * 60 * 24));
-    
-    // Mostrar resultado
-    document.getElementById('contador').textContent = dias;
 }
 
-// Ejecutar al cargar la página
-contarDias();
+// Ejecutar cuando cambie alguna fecha
+fechaInicial.addEventListener('change', calcularDiferencia);
+fechaFinal.addEventListener('change', calcularDiferencia);
 
-// EJERCICIO 3: DRAG AND DROP (KANBAN)
+// ejercicio 3
 
 var tareas = document.querySelectorAll('.tarea');
 var columnas = document.querySelectorAll('.columna');
